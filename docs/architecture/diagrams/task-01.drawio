@@ -17,8 +17,10 @@
         <mxCell id="router" value="mongos&lt;br&gt;маршрутизатор MongoDB" vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;rounded=1;fillColor=#dbeafe;strokeColor=#2563eb;">
           <mxGeometry x="460" y="180" width="240" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="api-router" value="MongoDB: чтение / запись" edge="1" parent="1" source="api" target="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#2563eb;fontColor=#2563eb;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=0;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="api-router" value="MongoDB:&lt;br&gt;чтение / запись" edge="1" parent="1" source="api" target="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#2563eb;fontColor=#2563eb;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-35" as="offset" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="configRS" value="configRS — метаданные" vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;swimlane;startSize=45;rounded=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontStyle=1;">
           <mxGeometry x="900" y="150" width="480" height="280" as="geometry" />
@@ -47,6 +49,7 @@
               <mxPoint x="652" y="450" />
               <mxPoint x="895" y="450" />
             </Array>
+            <mxPoint x="125" y="-22" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="router-config" value="метаданные" edge="1" parent="1" source="router" target="configRS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#b45309;fontColor=#b45309;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
@@ -94,8 +97,10 @@
         <mxCell id="router" value="mongos&lt;br&gt;маршрутизатор MongoDB" vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;rounded=1;fillColor=#dbeafe;strokeColor=#2563eb;">
           <mxGeometry x="460" y="180" width="240" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="api-router" value="MongoDB: чтение / запись" edge="1" parent="1" source="api" target="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#2563eb;fontColor=#2563eb;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=0;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="api-router" value="MongoDB:&lt;br&gt;чтение / запись" edge="1" parent="1" source="api" target="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#2563eb;fontColor=#2563eb;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-35" as="offset" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="configRS" value="configRS — метаданные" vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;swimlane;startSize=45;rounded=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontStyle=1;">
           <mxGeometry x="900" y="150" width="480" height="280" as="geometry" />
@@ -109,11 +114,21 @@
         <mxCell id="configSrv-3" value="configSrv-3&lt;br&gt;mongod / configsvr&lt;br&gt;secondary" vertex="1" parent="configRS" style="whiteSpace=wrap;html=1;fontSize=16;shape=cylinder3;boundedLbl=1;size=15;fillColor=#fef3c7;strokeColor=#64748b;">
           <mxGeometry x="311.6666666666667" y="80" width="138.33333333333334" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="configSrv-rep-1-2" value="" edge="1" parent="1" source="configSrv-1" target="configSrv-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="configSrv-rep-1-2" value="" edge="1" parent="1" source="configSrv-1" target="configSrv-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1028.75" y="365.0" />
+              <mxPoint x="1102.9166666666665" y="365.0" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="configSrv-rep-2-3" value="" edge="1" parent="1" source="configSrv-2" target="configSrv-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="configSrv-rep-2-3" value="" edge="1" parent="1" source="configSrv-2" target="configSrv-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1172.0833333333333" y="365.0" />
+              <mxPoint x="1246.25" y="365.0" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="configSrv-rep-1-3" value="" edge="1" parent="1" source="configSrv-1" target="configSrv-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;">
           <mxGeometry relative="1" as="geometry">
@@ -135,11 +150,21 @@
         <mxCell id="shard1-3" value="shard1-3&lt;br&gt;mongod / shardsvr&lt;br&gt;secondary" vertex="1" parent="shard1RS" style="whiteSpace=wrap;html=1;fontSize=16;shape=cylinder3;boundedLbl=1;size=15;fillColor=#dcfce7;strokeColor=#64748b;">
           <mxGeometry x="371.6666666666667" y="80" width="168.33333333333334" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="shard1-rep-1-2" value="" edge="1" parent="1" source="shard1-1" target="shard1-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="shard1-rep-1-2" value="" edge="1" parent="1" source="shard1-1" target="shard1-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="231.25" y="685.0" />
+              <mxPoint x="320.4166666666667" y="685.0" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="shard1-rep-2-3" value="" edge="1" parent="1" source="shard1-2" target="shard1-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="shard1-rep-2-3" value="" edge="1" parent="1" source="shard1-2" target="shard1-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="404.58333333333337" y="685.0" />
+              <mxPoint x="493.75" y="685.0" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="shard1-rep-1-3" value="" edge="1" parent="1" source="shard1-1" target="shard1-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;">
           <mxGeometry relative="1" as="geometry">
@@ -161,11 +186,21 @@
         <mxCell id="shard2-3" value="shard2-3&lt;br&gt;mongod / shardsvr&lt;br&gt;secondary" vertex="1" parent="shard2RS" style="whiteSpace=wrap;html=1;fontSize=16;shape=cylinder3;boundedLbl=1;size=15;fillColor=#dcfce7;strokeColor=#64748b;">
           <mxGeometry x="371.6666666666667" y="80" width="168.33333333333334" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="shard2-rep-1-2" value="" edge="1" parent="1" source="shard2-1" target="shard2-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="shard2-rep-1-2" value="" edge="1" parent="1" source="shard2-1" target="shard2-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="961.25" y="685.0" />
+              <mxPoint x="1050.4166666666667" y="685.0" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="shard2-rep-2-3" value="" edge="1" parent="1" source="shard2-2" target="shard2-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="shard2-rep-2-3" value="" edge="1" parent="1" source="shard2-2" target="shard2-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134.5833333333335" y="685.0" />
+              <mxPoint x="1223.75" y="685.0" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="shard2-rep-1-3" value="" edge="1" parent="1" source="shard2-1" target="shard2-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;">
           <mxGeometry relative="1" as="geometry">
@@ -184,6 +219,7 @@
               <mxPoint x="652" y="450" />
               <mxPoint x="895" y="450" />
             </Array>
+            <mxPoint x="125" y="-22" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="router-config" value="метаданные" edge="1" parent="1" source="router" target="configRS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#b45309;fontColor=#b45309;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
@@ -231,8 +267,10 @@
         <mxCell id="router" value="mongos&lt;br&gt;маршрутизатор MongoDB" vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;rounded=1;fillColor=#dbeafe;strokeColor=#2563eb;">
           <mxGeometry x="460" y="180" width="240" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="api-router" value="MongoDB: чтение / запись" edge="1" parent="1" source="api" target="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#2563eb;fontColor=#2563eb;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=0;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="api-router" value="MongoDB:&lt;br&gt;чтение / запись" edge="1" parent="1" source="api" target="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#2563eb;fontColor=#2563eb;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-35" as="offset" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="configRS" value="configRS — метаданные" vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;swimlane;startSize=45;rounded=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontStyle=1;">
           <mxGeometry x="900" y="150" width="480" height="280" as="geometry" />
@@ -246,11 +284,21 @@
         <mxCell id="configSrv-3" value="configSrv-3&lt;br&gt;mongod / configsvr&lt;br&gt;secondary" vertex="1" parent="configRS" style="whiteSpace=wrap;html=1;fontSize=16;shape=cylinder3;boundedLbl=1;size=15;fillColor=#fef3c7;strokeColor=#64748b;">
           <mxGeometry x="311.6666666666667" y="80" width="138.33333333333334" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="configSrv-rep-1-2" value="" edge="1" parent="1" source="configSrv-1" target="configSrv-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="configSrv-rep-1-2" value="" edge="1" parent="1" source="configSrv-1" target="configSrv-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1028.75" y="365.0" />
+              <mxPoint x="1102.9166666666665" y="365.0" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="configSrv-rep-2-3" value="" edge="1" parent="1" source="configSrv-2" target="configSrv-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="configSrv-rep-2-3" value="" edge="1" parent="1" source="configSrv-2" target="configSrv-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1172.0833333333333" y="365.0" />
+              <mxPoint x="1246.25" y="365.0" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="configSrv-rep-1-3" value="" edge="1" parent="1" source="configSrv-1" target="configSrv-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;">
           <mxGeometry relative="1" as="geometry">
@@ -272,11 +320,21 @@
         <mxCell id="shard1-3" value="shard1-3&lt;br&gt;mongod / shardsvr&lt;br&gt;secondary" vertex="1" parent="shard1RS" style="whiteSpace=wrap;html=1;fontSize=16;shape=cylinder3;boundedLbl=1;size=15;fillColor=#dcfce7;strokeColor=#64748b;">
           <mxGeometry x="371.6666666666667" y="80" width="168.33333333333334" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="shard1-rep-1-2" value="" edge="1" parent="1" source="shard1-1" target="shard1-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="shard1-rep-1-2" value="" edge="1" parent="1" source="shard1-1" target="shard1-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="231.25" y="685.0" />
+              <mxPoint x="320.4166666666667" y="685.0" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="shard1-rep-2-3" value="" edge="1" parent="1" source="shard1-2" target="shard1-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="shard1-rep-2-3" value="" edge="1" parent="1" source="shard1-2" target="shard1-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="404.58333333333337" y="685.0" />
+              <mxPoint x="493.75" y="685.0" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="shard1-rep-1-3" value="" edge="1" parent="1" source="shard1-1" target="shard1-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;">
           <mxGeometry relative="1" as="geometry">
@@ -298,11 +356,21 @@
         <mxCell id="shard2-3" value="shard2-3&lt;br&gt;mongod / shardsvr&lt;br&gt;secondary" vertex="1" parent="shard2RS" style="whiteSpace=wrap;html=1;fontSize=16;shape=cylinder3;boundedLbl=1;size=15;fillColor=#dcfce7;strokeColor=#64748b;">
           <mxGeometry x="371.6666666666667" y="80" width="168.33333333333334" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="shard2-rep-1-2" value="" edge="1" parent="1" source="shard2-1" target="shard2-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="shard2-rep-1-2" value="" edge="1" parent="1" source="shard2-1" target="shard2-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="961.25" y="685.0" />
+              <mxPoint x="1050.4166666666667" y="685.0" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="shard2-rep-2-3" value="" edge="1" parent="1" source="shard2-2" target="shard2-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="shard2-rep-2-3" value="" edge="1" parent="1" source="shard2-2" target="shard2-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1134.5833333333335" y="685.0" />
+              <mxPoint x="1223.75" y="685.0" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="shard2-rep-1-3" value="" edge="1" parent="1" source="shard2-1" target="shard2-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#7c3aed;fontColor=#7c3aed;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;">
           <mxGeometry relative="1" as="geometry">
@@ -321,6 +389,7 @@
               <mxPoint x="652" y="450" />
               <mxPoint x="895" y="450" />
             </Array>
+            <mxPoint x="125" y="-22" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="router-config" value="метаданные" edge="1" parent="1" source="router" target="configRS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#b45309;fontColor=#b45309;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=1;">
@@ -342,13 +411,13 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="redis" value="redis&lt;br&gt;Redis / кеш ответов&lt;br&gt;TTL 60 секунд" vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;shape=cylinder3;size=15;fillColor=#fee2e2;strokeColor=#dc2626;">
-          <mxGeometry x="80" y="320" width="230" height="100" as="geometry" />
+        <mxCell id="redis" value="redis&lt;br&gt;Redis / кеш ответов&lt;br&gt;TTL 60 секунд" vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;shape=cylinder3;size=15;fillColor=#fee2e2;strokeColor=#dc2626;boundedLbl=1;">
+          <mxGeometry x="80" y="320" width="230" height="120" as="geometry" />
         </mxCell>
         <mxCell id="api-redis" value="GET / SET / сброс" edge="1" parent="1" source="api" target="redis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#dc2626;fontColor=#dc2626;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=0;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="legend" value="СВЯЗИ: синие — запросы; охра, пунктир — метаданные; фиолетовые, пунктир — репликация и выборы.&lt;br&gt;Стрелка к группе означает доступ ко всем её участникам; операции с данными направляются к текущему primary.&lt;br&gt;Primary / secondary — роли на момент снимка; после выборов они могут измениться." vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;text;align=left;fontSize=16;">
+        <mxCell id="legend" value="СВЯЗИ: синие — запросы; охра, пунктир — метаданные; фиолетовые, пунктир — репликация и выборы; красные — обращения к Redis.&lt;br&gt;Стрелка к группе означает доступ ко всем её участникам; операции с данными направляются к текущему primary.&lt;br&gt;Primary / secondary — роли на момент снимка; после выборов они могут измениться." vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;text;align=left;fontSize=16;">
           <mxGeometry x="40" y="800" width="1360" height="100" as="geometry" />
         </mxCell>
         <mxCell id="notes" value="Три независимые группы репликации, по три узла с данными. Один API и один mongos остаются точками отказа.&lt;br&gt;Кеш: hit → ответ; miss / Redis недоступен → MongoDB через mongos. Ошибка SET не отменяет ответ.&lt;br&gt;После успешной записи в MongoDB → сброс кеша затронутой коллекции. TTL — дополнительное ограничение.&lt;br&gt;Простой сброс не гарантирует строгую согласованность при гонках или пропущенной инвалидации." vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;text;align=left;fontSize=16;">
