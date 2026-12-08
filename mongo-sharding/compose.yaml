@@ -1,0 +1,52 @@
+name: mongo-sharding
+services:
+  configSrv-1:
+    image: mongo:7.0
+    command: mongod --configsvr --replSet configRS --port 27019 --bind_ip_all --dbpath /data/db
+    volumes: [config_data:/data/db]
+    healthcheck:
+      test: [CMD, mongosh, --port, '27019', --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  shard1-1:
+    image: mongo:7.0
+    command: mongod --shardsvr --replSet shard1RS --port 27018 --bind_ip_all
+    volumes: [shard1_data:/data/db]
+    healthcheck:
+      test: [CMD, mongosh, --port, '27018', --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  shard2-1:
+    image: mongo:7.0
+    command: mongod --shardsvr --replSet shard2RS --port 27018 --bind_ip_all
+    volumes: [shard2_data:/data/db]
+    healthcheck:
+      test: [CMD, mongosh, --port, '27018', --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  mongos:
+    image: mongo:7.0
+    command: mongos --configdb configRS/configSrv-1:27019 --port 27017 --bind_ip_all
+    healthcheck:
+      test: [CMD, mongosh, --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  pymongo_api:
+    build: ./api_app
+    ports: ['${API_PORT:-8080}:8080']
+    environment:
+      MONGODB_URL: mongodb://mongos:27017
+      MONGODB_DATABASE_NAME: somedb
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://localhost:8080/", timeout=5)']
+      interval: 5s
+      timeout: 10s
+      retries: 24
+volumes:
+  config_data:
+  shard1_data:
+  shard2_data:
