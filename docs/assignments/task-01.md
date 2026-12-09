@@ -25,7 +25,8 @@
 ## Материалы решения
 
 - [Исходный шаблон без изменений](assets/task1.drawio).
-- [Схемы draw.io: страницы 1–4](../architecture/diagrams/task-01.drawio).
+- [Схемы draw.io: страницы 1–5](../architecture/diagrams/task-01.drawio).
 - PNG: [шардирование](../architecture/diagrams/task-01-1.png), [репликация](../architecture/diagrams/task-01-2.png), [кеширование](../architecture/diagrams/task-01-3.png).
 - Продолжение в [задании 5](task-05.md): [четвёртая схема — Service Discovery и балансировка](../architecture/diagrams/task-01-4.png).
+- Итог в [задании 6](task-06.md): [пятая схема — CDN и доставка статики](../architecture/diagrams/task-01-5.png).
 - [Принятые решения](../architecture/decisions/0001-task-01-topology.md).
