@@ -429,21 +429,21 @@
       <mxCell id="redis" value="redis&lt;br&gt;Redis / кеш ответов&lt;br&gt;TTL 60 секунд" vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;shape=cylinder3;size=15;fillColor=#fee2e2;strokeColor=#dc2626;boundedLbl=1;">
         <mxGeometry x="80" y="480.0" width="230" height="120" as="geometry" />
       </mxCell>
-      <mxCell id="api-redis" value="GET / SET / сброс" edge="1" parent="1" source="api" target="redis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#dc2626;fontColor=#dc2626;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=0;">
+      <mxCell id="api-redis" value="GET / SET" edge="1" parent="1" source="api" target="redis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#dc2626;fontColor=#dc2626;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;dashed=0;">
         <mxGeometry relative="1" as="geometry" />
       </mxCell>
       <mxCell id="legend" value="СВЯЗИ: синие — запросы; охра, пунктир — метаданные; фиолетовые, пунктир — репликация и выборы; красные — обращения к Redis.&lt;br&gt;Стрелка к группе означает доступ ко всем её участникам; операции с данными направляются к текущему primary.&lt;br&gt;Primary / secondary — роли на момент снимка; после выборов они могут измениться." vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;text;align=left;fontSize=16;">
         <mxGeometry x="40" y="960.0" width="1360" height="100" as="geometry" />
       </mxCell>
-      <mxCell id="notes" value="Три независимые группы репликации, по три узла с данными. Шлюз, один API и один mongos остаются точками отказа.&lt;br&gt;Кеш: hit → ответ; miss / Redis недоступен → MongoDB через mongos. Ошибка SET не отменяет ответ.&lt;br&gt;После успешной записи в MongoDB → сброс кеша затронутой коллекции. TTL — дополнительное ограничение.&lt;br&gt;Простой сброс не гарантирует строгую согласованность при гонках или пропущенной инвалидации." vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;text;align=left;fontSize=16;">
+      <mxCell id="notes" value="Три независимые группы репликации, по три узла с данными. Шлюз, один API и один mongos остаются точками отказа.&lt;br&gt;Кеш: hit → ответ; miss → MongoDB. При 500 шлюз один раз повторяет GET с no-store (обход Redis).&lt;br&gt;После успешного POST шлюз удаляет ключ коллекции. Ошибка DEL не отменяет запись; TTL — 60 секунд от заполнения.&lt;br&gt;Простой сброс не гарантирует строгую согласованность при гонках или пропущенной инвалидации." vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;text;align=left;fontSize=16;">
         <mxGeometry x="40" y="1075.0" width="1360" height="130" as="geometry" />
       </mxCell>
       <mxCell id="gateway" value="gateway&lt;br&gt;HTTP / единый вход :8080" vertex="1" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;rounded=1;fillColor=#dcfce7;strokeColor=#16a34a;">
         <mxGeometry x="80" y="150" width="230" height="80" as="geometry" />
       </mxCell>
-      <mxCell id="gateway-api" value="HTTP" edge="1" parent="1" source="gateway" target="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#2563eb;labelBackgroundColor=#ffffff;endArrow=classic;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+      <mxCell id="gateway-api" value="HTTP / обход кеша" edge="1" parent="1" source="gateway" target="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#2563eb;labelBackgroundColor=#ffffff;endArrow=classic;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
         <mxGeometry relative="1" as="geometry">
-          <mxPoint x="-35" y="0" as="offset" />
+          <mxPoint x="80" y="0" as="offset" />
         </mxGeometry>
       </mxCell>
       <mxCell id="gateway-router" value="Статистика MongoDB" edge="1" parent="1" source="gateway" target="router" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#2563eb;labelBackgroundColor=#ffffff;endArrow=classic;exitX=1;exitY=0.5;entryX=0.5;entryY=0;">
@@ -451,6 +451,15 @@
           <Array as="points">
             <mxPoint x="580" y="190" />
           </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="gateway-redis" value="DEL после POST" edge="1" parent="1" source="gateway" target="redis" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=13;strokeWidth=2;strokeColor=#dc2626;fontColor=#dc2626;labelBackgroundColor=#ffffff;endArrow=classic;exitX=0;exitY=0.5;entryX=0;entryY=0.5;">
+        <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="30" y="190" />
+            <mxPoint x="30" y="540" />
+          </Array>
+          <mxPoint x="60" y="-90" as="offset" />
         </mxGeometry>
       </mxCell>
     </root>
