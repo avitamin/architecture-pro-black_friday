@@ -1,0 +1,143 @@
+name: sharding-repl-cache
+services:
+  configSrv-1:
+    image: mongo:7.0
+    stop_grace_period: 60s
+    command: mongod --configsvr --replSet configRS --port 27019 --bind_ip_all --dbpath /data/db
+    volumes: [config1_data:/data/db]
+    healthcheck:
+      test: [CMD, mongosh, --port, '27019', --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  configSrv-2:
+    image: mongo:7.0
+    stop_grace_period: 60s
+    command: mongod --configsvr --replSet configRS --port 27019 --bind_ip_all --dbpath /data/db
+    volumes: [config2_data:/data/db]
+    healthcheck:
+      test: [CMD, mongosh, --port, '27019', --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  configSrv-3:
+    image: mongo:7.0
+    stop_grace_period: 60s
+    command: mongod --configsvr --replSet configRS --port 27019 --bind_ip_all --dbpath /data/db
+    volumes: [config3_data:/data/db]
+    healthcheck:
+      test: [CMD, mongosh, --port, '27019', --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  shard1-1:
+    image: mongo:7.0
+    stop_grace_period: 60s
+    command: mongod --shardsvr --replSet shard1RS --port 27018 --bind_ip_all
+    volumes: [shard11_data:/data/db]
+    healthcheck:
+      test: [CMD, mongosh, --port, '27018', --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  shard1-2:
+    image: mongo:7.0
+    stop_grace_period: 60s
+    command: mongod --shardsvr --replSet shard1RS --port 27018 --bind_ip_all
+    volumes: [shard12_data:/data/db]
+    healthcheck:
+      test: [CMD, mongosh, --port, '27018', --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  shard1-3:
+    image: mongo:7.0
+    stop_grace_period: 60s
+    command: mongod --shardsvr --replSet shard1RS --port 27018 --bind_ip_all
+    volumes: [shard13_data:/data/db]
+    healthcheck:
+      test: [CMD, mongosh, --port, '27018', --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  shard2-1:
+    image: mongo:7.0
+    stop_grace_period: 60s
+    command: mongod --shardsvr --replSet shard2RS --port 27018 --bind_ip_all
+    volumes: [shard21_data:/data/db]
+    healthcheck:
+      test: [CMD, mongosh, --port, '27018', --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  shard2-2:
+    image: mongo:7.0
+    stop_grace_period: 60s
+    command: mongod --shardsvr --replSet shard2RS --port 27018 --bind_ip_all
+    volumes: [shard22_data:/data/db]
+    healthcheck:
+      test: [CMD, mongosh, --port, '27018', --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  shard2-3:
+    image: mongo:7.0
+    stop_grace_period: 60s
+    command: mongod --shardsvr --replSet shard2RS --port 27018 --bind_ip_all
+    volumes: [shard23_data:/data/db]
+    healthcheck:
+      test: [CMD, mongosh, --port, '27018', --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  mongos:
+    image: mongo:7.0
+    stop_grace_period: 60s
+    command: mongos --configdb configRS/configSrv-1:27019,configSrv-2:27019,configSrv-3:27019 --port 27017 --bind_ip_all
+    healthcheck:
+      test: [CMD, mongosh, --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  redis:
+    image: redis:7.4-alpine
+    command: [redis-server, --save, '', --appendonly, 'no']
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 2s
+      retries: 24
+  pymongo_api:
+    image: kazhem/pymongo_api:1.0.0
+    environment:
+      MONGODB_URL: mongodb://mongos:27017
+      MONGODB_DATABASE_NAME: somedb
+      REDIS_URL: "redis://redis:6379?socket_connect_timeout=0.2&socket_timeout=0.2"
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://localhost:8080/", timeout=5)']
+      interval: 5s
+      timeout: 10s
+      retries: 24
+  gateway:
+    build: ./gateway
+    ports: ['${API_PORT:-8080}:8080']
+    environment:
+      MONGODB_URL: mongodb://mongos:27017
+      MONGODB_DATABASE_NAME: somedb
+      REDIS_URL: "redis://redis:6379?socket_connect_timeout=0.2&socket_timeout=0.2"
+      UPSTREAM_URL: http://pymongo_api:8080
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://localhost:8080/", timeout=5)']
+      interval: 5s
+      timeout: 10s
+      retries: 24
+volumes:
+  config1_data:
+  config2_data:
+  config3_data:
+  shard11_data:
+  shard12_data:
+  shard13_data:
+  shard21_data:
+  shard22_data:
+  shard23_data:
